@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rizki & Syifa — 7 April 2026 | Ruang Kenangan Kita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08060A',
+            velvet: '#120D16',
+            roseGlow: '#FF4D8D',
+            softPink: '#FF9EC2',
+            blushChampagne: '#FFD6E6',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-dark: #08060A;
+      --pink-primary: #FF4D8D;
+      --pink-soft: #FF9EC2;
+      --pink-light: #FFD6E6;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #F9EEF3;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Elegant Black & Pink */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(24, 16, 29, 0.78), rgba(12, 8, 15, 0.88));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 77, 141, 0.22);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 158, 194, 0.15);
+    }
+
+    .glass-pill {
+      background: rgba(255, 77, 141, 0.12);
+      border: 1px solid rgba(255, 158, 194, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Ambient Glow */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+    }
+
+    /* Shimmer Button */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #FF4D8D 0%, #D92B6B 50%, #FF75A8 100%);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: rotate(25deg);
+      animation: shimmerMove 3.6s infinite;
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 35px rgba(255, 77, 141, 0.45);
+    }
+    @keyframes shimmerMove {
+      0% { left: -60%; }
+      55%, 100% { left: 130%; }
+    }
+
+    /* Welcome Gate Transitions */
+    #welcome-gate {
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.95s;
+    }
+    #welcome-gate.gate-hidden {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Twinkling Stars on Welcome Gate */
+    .twinkle-star {
+      position: absolute;
+      background: #FFD6E6;
+      border-radius: 50%;
+      animation: twinkleAnim var(--dur, 3s) ease-in-out infinite alternate;
+    }
+    @keyframes twinkleAnim {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.3); box-shadow: 0 0 10px #FF9EC2; }
+    }
+
+    /* Floating Background Frames (Heart & Star) */
+    #floating-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-photo-item {
+      position: absolute;
+      bottom: -180px;
+      animation: floatUpSlow linear forwards;
+      opacity: 0.34;
+      filter: drop-shadow(0 0 18px rgba(255, 77, 141, 0.45));
+    }
+
+    @keyframes floatUpSlow {
+      0% {
+        transform: translateY(0) rotate(-6deg) scale(0.88);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.36;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(22px) rotate(6deg) scale(1);
+      }
+      88% {
+        opacity: 0.32;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(-18px) rotate(-5deg) scale(0.95);
+        opacity: 0;
+      }
+    }
+
+    /* Heart & Star SVG Clip Masks */
+    .frame-heart {
+      clip-path: path("M 80 144 C 80 144 12 98 12 50 C 12 24 32 8 54 8 C 67 8 76 15 80 24 C 84 15 93 8 106 8 C 128 8 148 24 148 50 C 148 98 80 144 80 144 Z");
+    }
+    .frame-star {
+      clip-path: polygon(50% 0%, 63% 34%, 98% 36%, 71% 58%, 80% 93%, 50% 73%, 20% 93%, 29% 58%, 2% 36%, 37% 34%);
+    }
+
+    /* 3D Flip Card for Reasons */
+    .flip-card {
+      perspective: 1000px;
+      height: 210px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Vinyl Spin */
+    .vinyl-spin {
+      animation: spinSlow 9s linear infinite;
+    }
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Burst Hearts on Click */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 18px;
+      animation: burstFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #08060A; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 77, 141, 0.45); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-roseGlow selection:text-white">
+
+  <!-- Ambient Glow Orbs -->
+  <div class="ambient-orb w-96 h-96 bg-roseGlow top-[-80px] left-[-90px]"></div>
+  <div class="ambient-orb w-[28rem] h-[28rem] bg-pink-700 bottom-[-120px] right-[-100px]"></div>
+
+  <!-- Floating Heart & Star Photos Layer -->
+  <div id="floating-bg-layer" aria-hidden="true"></div>
+
+  <!-- ========================================================= -->
+  <!-- HALAMAN UTAMA PENYAMBUTAN (WELCOME GATE / INTRO SCREEN)   -->
+  <!-- ========================================================= -->
+  <section id="welcome-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian px-4 py-8 overflow-y-auto">
+    <div id="welcome-stars" class="absolute inset-0 pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-2xl w-full glass-card rounded-3xl p-8 md:p-12 text-center border border-roseGlow/35">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs tracking-[0.22em] uppercase text-softPink mb-6">
+        <span>✦</span>
+        <span>7 April 2026 • Awal Cerita Kita</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-serif text-5xl md:text-7xl font-bold tracking-tight text-white mb-3">
+        Rizki <span class="text-roseGlow italic font-normal">&amp;</span> Syifa
+      </h1>
+
+      <p class="font-serif italic text-lg md:text-2xl text-blushChampagne/90 max-w-xl mx-auto leading-relaxed mb-7">
+        “Di antara jutaan detik yang berdetak di semesta ini, tanggal 7 April 2026 adalah saat di mana namamu resmi menjadi rumah bagi hatiku.”
+      </p>
+
+      <!-- Live Mini Counter on Gate -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto mb-8">
+        <div class="rounded-2xl bg-black/45 border border-roseGlow/20 py-3 px-2">
+          <div id="gate-days" class="font-serif text-2xl md:text-3xl font-bold text-roseGlow">0</div>
+          <div class="text-[11px] uppercase tracking-widest text-pink-200/70">Hari</div>
+        </div>
+        <div class="rounded-2xl bg-black/45 border border-roseGlow/20 py-3 px-2">
+          <div id="gate-hours" class="font-serif text-2xl md:text-3xl font-bold text-softPink">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-pink-200/70">Jam</div>
+        </div>
+        <div class="rounded-2xl bg-black/45 border border-roseGlow/20 py-3 px-2">
+          <div id="gate-minutes" class="font-serif text-2xl md:text-3xl font-bold text-softPink">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-pink-200/70">Menit</div>
+        </div>
+        <div class="rounded-2xl bg-black/45 border border-roseGlow/20 py-3 px-2">
+          <div id="gate-seconds" class="font-serif text-2xl md:text-3xl font-bold text-blushChampagne">00</div>
+          <div class="text-[11px] uppercase tracking-widest text-pink-200/70">Detik</div>
+        </div>
+      </div>
+
+      <!-- Auto-play music checkbox -->
+      <label class="inline-flex items-center justify-center gap-2.5 text-xs md:text-sm text-pink-100/80 mb-6 cursor-pointer select-none">
+        <input id="gate-autoplay-music" type="checkbox" checked class="accent-roseGlow w-4 h-4 rounded cursor-pointer" />
+        <span>Putar melodi kotak musik romantis saat masuk</span>
+      </label>
+
+      <div>
+        <button id="enter-site-btn" onclick="enterMainSite(event)" class="btn-shimmer text-white font-semibold tracking-wide px-8 py-4 rounded-full text-sm md:text-base shadow-lg inline-flex items-center gap-3 cursor-pointer">
+          <span>Buka Ruang Kenangan Kita</span>
+          <span class="text-lg">♥</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- NAVBAR UTAMA                                              -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-obsidian/75 border-b border-roseGlow/15">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <a href="#top" class="font-serif text-2xl font-bold tracking-wide text-white flex items-center gap-2">
+        <span>R</span><span class="text-roseGlow">&amp;</span><span>S</span>
+        <span class="hidden sm:inline text-xs font-sans font-normal tracking-widest uppercase text-softPink/80 ml-2">07.04.2026</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-widest text-pink-100/80">
+        <a href="#jam-cinta" class="hover:text-roseGlow transition">Jam Cinta</a>
+        <a href="#surat-cinta" class="hover:text-roseGlow transition">Surat Sastra</a>
+        <a href="#galeri-kenangan" class="hover:text-roseGlow transition">Galeri Foto</a>
+        <a href="#jejak-langkah" class="hover:text-roseGlow transition">Linimasa</a>
+        <a href="#kapsul-harapan" class="hover:text-roseGlow transition">Harapan</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openWelcomeGate()" class="px-3 py-1.5 rounded-full text-xs glass-pill text-softPink hover:bg-roseGlow/20 transition cursor-pointer" title="Kembali ke Halaman Sambutan">
+          ✦ Sambutan
+        </button>
+        <button onclick="toggleMusic()" id="nav-music-btn" class="px-3.5 py-1.5 rounded-full text-xs bg-roseGlow/20 border border-roseGlow/40 text-white hover:bg-roseGlow/35 transition flex items-center gap-1.5 cursor-pointer">
+          <span id="nav-music-icon">▶</span>
+          <span id="nav-music-label">Musik</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- KONTEN UTAMA WEBSITE                                      -->
+  <!-- ========================================================= -->
+  <main id="top" class="relative z-10 max-w-6xl mx-auto px-4 pt-10 pb-28 space-y-24">
+
+    <!-- HERO & JAM DIGITAL REAL-TIME SEJAK 7 APRIL 2026 -->
+    <section id="jam-cinta" class="text-center space-y-8 pt-4">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs uppercase tracking-[0.2em] text-softPink">
+        <span>♥</span>
+        <span>Sejak 7 April 2026 • Selamanya</span>
+      </div>
+
+      <div class="space-y-3">
+        <h2 class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-white">
+          Rizki <span class="text-roseGlow italic font-normal">&amp;</span> Syifa
+        </h2>
+        <p class="max-w-2xl mx-auto text-sm sm:text-base text-pink-100/75 leading-relaxed">
+          Setiap detik yang berjalan adalah saksi bisu bagaimana dua hati saling menjaga, bertumbuh, dan menulis kisah paling indah.
+        </p>
+      </div>
+
+      <!-- Digital Love Clock Grid -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-6 mb-6 border-b border-roseGlow/15 text-xs text-softPink/85">
+          <span>🕰️ Penghitung Waktu Kebersamaan Real-Time</span>
+          <span id="clock-status-badge" class="px-3 py-1 rounded-full bg-roseGlow/15 border border-roseGlow/30">Menghitung setiap detak...</span>
+        </div>
+
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/25 p-4">
+            <div id="cnt-years" class="font-serif text-3xl sm:text-4xl font-bold text-white">0</div>
+            <div class="text-[11px] uppercase tracking-widest text-softPink mt-1">Tahun</div>
+          </div>
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/25 p-4">
+            <div id="cnt-months" class="font-serif text-3xl sm:text-4xl font-bold text-white">0</div>
+            <div class="text-[11px] uppercase tracking-widest text-softPink mt-1">Bulan</div>
+          </div>
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/25 p-4">
+            <div id="cnt-days" class="font-serif text-3xl sm:text-4xl font-bold text-roseGlow">0</div>
+            <div class="text-[11px] uppercase tracking-widest text-softPink mt-1">Hari</div>
+          </div>
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/25 p-4">
+            <div id="cnt-hours" class="font-serif text-3xl sm:text-4xl font-bold text-softPink">00</div>
+            <div class="text-[11px] uppercase tracking-widest text-pink-200/75 mt-1">Jam</div>
+          </div>
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/25 p-4">
+            <div id="cnt-minutes" class="font-serif text-3xl sm:text-4xl font-bold text-softPink">00</div>
+            <div class="text-[11px] uppercase tracking-widest text-pink-200/75 mt-1">Menit</div>
+          </div>
+          <div class="rounded-2xl bg-black/55 border border-roseGlow/35 p-4 shadow-[0_0_25px_rgba(255,77,141,0.18)]">
+            <div id="cnt-seconds" class="font-serif text-3xl sm:text-4xl font-bold text-blushChampagne">00</div>
+            <div class="text-[11px] uppercase tracking-widest text-roseGlow mt-1">Detik</div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-roseGlow/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-pink-100/75">
+          <div>Total Kebersamaan: <strong id="total-days-text" class="text-softPink">0 Hari</strong> (<span id="total-hours-text">0 Jam</span>)</div>
+          <div id="next-anniversary-text" class="text-blushChampagne font-medium">Menuju Anniversary 7 April berikutnya...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEMUTAR MUSIK ROMANTIS -->
+    <section id="musik-romantis" class="max-w-4xl mx-auto">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <div id="vinyl-disc" class="w-20 h-20 rounded-full bg-gradient-to-tr from-black via-zinc-900 to-roseGlow/40 border-2 border-roseGlow/60 flex items-center justify-center shadow-lg vinyl-spin vinyl-paused shrink-0">
+            <div class="w-7 h-7 rounded-full bg-roseGlow flex items-center justify-center text-xs text-white font-bold">♥</div>
+          </div>
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-roseGlow font-semibold">Melodi Ruang Kenangan</div>
+            <h3 id="track-title" class="font-serif text-2xl font-bold text-white mt-0.5">Nocturne Untuk Syifa (Kotak Musik)</h3>
+            <p id="track-subtitle" class="text-xs text-pink-100/70 mt-1">Putar melodi bawaan atau unggah lagu MP3 favorit kalian berdua</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="toggleMusic()" id="main-play-btn" class="btn-shimmer text-white text-xs sm:text-sm font-semibold px-6 py-3 rounded-full cursor-pointer">
+            ▶ Putar Melodi
+          </button>
+          <label class="px-4 py-3 rounded-full glass-pill text-xs text-blushChampagne hover:bg-roseGlow/20 transition cursor-pointer">
+            <span>📁 Upload Lagu (MP3)</span>
+            <input type="file" accept="audio/*" onchange="handleAudioUpload(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <audio id="custom-audio-player" loop class="hidden"></audio>
+    </section>
+
+    <!-- SURAT CINTA SASTRA -->
+    <section id="surat-cinta" class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.25em] text-roseGlow">Untaian Aksara</span>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">Surat Cinta Untukmu, Syifa</h3>
+      </div>
+
+      <div class="glass-card rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-roseGlow/20">
+          <span class="font-serif italic text-softPink text-lg">Tertanggal, 7 April 2026 — Selamanya</span>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleEnvelope()" id="toggle-letter-btn" class="px-3.5 py-1.5 rounded-full glass-pill text-xs text-white hover:bg-roseGlow/25 transition cursor-pointer">
+              Lipat / Buka Surat
+            </button>
+            <button onclick="editLoveLetter()" class="px-3.5 py-1.5 rounded-full bg-roseGlow/20 border border-roseGlow/40 text-xs text-softPink hover:bg-roseGlow/30 transition cursor-pointer">
+              ✎ Ubah Naskah
+            </button>
+          </div>
+        </div>
+
+        <div id="letter-body" class="space-y-5 font-serif text-lg sm:text-xl leading-relaxed text-blushChampagne/95 transition-all duration-500">
+          <p>Wahai Syifa, pemilik teduh di balik riuhnya semesta,</p>
+          <p>
+            Jika waktu adalah sungai yang mengalir tanpa pernah menoleh ke belakang, maka <strong>7 April 2026</strong> adalah muara paling tenang tempat segala resahku berlabuh. Sejak hari itu, setiap pagi memiliki alasan untuk disambut, dan setiap malam memiliki doa yang selalu bermuara pada namamu.
+          </p>
+          <p>
+            Aku mencintaimu bukan sekadar pada tawa yang mudah kita bagi, melainkan pada kesediaan kita untuk saling menggenggam saat dunia terasa sunyi. Dalam dirimu, aku menemukan puisi yang tak pernah selesai ditulis—hangat, anggun, dan selalu pulang ke hati.
+          </p>
+          <p>
+            Terima kasih telah menjadi rumah paling indah bagi langkahku. Mari terus menua dalam cerita yang sama, merayakan hal-hal sederhana, dan menjaga cahaya kecil ini agar tetap menyala melampaui batas waktu.
+          </p>
+          <p class="pt-4 text-right italic text-roseGlow font-semibold">
+            Dengan segenap cinta yang tak pernah surut,<br/>
+            — Rizki
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERI FOTO MANUAL & LATAR MELAYANG BINGKAI LOVE & BINTANG -->
+    <section id="galeri-kenangan" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-roseGlow">Bingkai Abadi</span>
+          <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white mt-1">Galeri &amp; Foto Melayang</h3>
+          <p class="text-xs sm:text-sm text-pink-100/75 mt-2 max-w-xl">
+            Tambahkan foto kenangan kalian secara manual. Semua foto akan tampil di galeri ini sekaligus otomatis melayang lembut di latar belakang layar dalam bingkai <strong>Hati (♥)</strong> dan <strong>Bintang (★)</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="btn-shimmer text-white text-xs sm:text-sm font-semibold px-6 py-3.5 rounded-full cursor-pointer inline-flex items-center gap-2 shadow-lg">
+            <span>＋ Tambah Foto Manual</span>
+            <input type="file" accept="image/*" multiple onchange="handlePhotoUpload(event)" class="hidden" />
+          </label>
+          <button onclick="toggleFloatingBg()" id="toggle-float-btn" class="px-4 py-3.5 rounded-full glass-pill text-xs text-softPink hover:bg-roseGlow/20 transition cursor-pointer">
+            ✨ Latar Melayang: AKTIF
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="photo-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ALASAN AKU MENCINTAIMU (3D FLIP CARDS) -->
+    <section class="space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.25em] text-roseGlow">Ketuk Kartu Untuk Membuka</span>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">Alasan Aku Mencintaimu</h3>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl text-roseGlow mb-3">♥</span>
+              <h4 class="font-serif text-2xl font-bold text-white">Senyummu yang Menenangkan</h4>
+              <p class="text-xs text-softPink/75 mt-2">Klik untuk membaca pesan</p>
+            </div>
+            <div class="flip-card-back glass-card p-6 flex items-center justify-center text-center border-roseGlow/50 bg-roseGlow/10">
+              <p class="font-serif italic text-lg text-blushChampagne">
+                “Setiap kali hari terasa berat, satu senyum dari Syifa sudah cukup membuat seluruh lelah Rizki luruh seketika.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl text-softPink mb-3">★</span>
+              <h4 class="font-serif text-2xl font-bold text-white">Ketulusan dalam Hal Kecil</h4>
+              <p class="text-xs text-softPink/75 mt-2">Klik untuk membaca pesan</p>
+            </div>
+            <div class="flip-card-back glass-card p-6 flex items-center justify-center text-center border-roseGlow/50 bg-roseGlow/10">
+              <p class="font-serif italic text-lg text-blushChampagne">
+                “Caramu memperhatikan hal-hal sederhana membuktikan bahwa cinta sejati hadir lewat kepedulian yang tulus.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front glass-card p-6 flex flex-col items-center justify-center text-center">
+              <span class="text-3xl text-roseGlow mb-3">✦</span>
+              <h4 class="font-serif text-2xl font-bold text-white">Rumah Paling Nyaman</h4>
+              <p class="text-xs text-softPink/75 mt-2">Klik untuk membaca pesan</p>
+            </div>
+            <div class="flip-card-back glass-card p-6 flex items-center justify-center text-center border-roseGlow/50 bg-roseGlow/10">
+              <p class="font-serif italic text-lg text-blushChampagne">
+                “Bersamamu sejak 7 April 2026, aku tak pernah merasa sendirian. Kamu adalah sahabat, kekasih, dan rumah terbaik.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINIMASA JEJAK LANGKAH -->
+    <section id="jejak-langkah" class="max-w-4xl mx-auto space-y-8">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.25em] text-roseGlow">Babak Cerita</span>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">Jejak Langkah Kita</h3>
+      </div>
+
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-roseGlow">
+          <div class="text-xs uppercase tracking-widest text-roseGlow font-semibold">7 April 2026</div>
+          <h4 class="font-serif text-2xl font-bold text-white mt-1">Hari Pertama Kita Resmi Bersama</h4>
+          <p class="text-sm text-pink-100/75 mt-1.5">Titik awal di mana dua langkah menyatu menjadi satu arah, mengikat janji untuk saling menjaga.</p>
+        </div>
+        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-softPink">
+          <div class="text-xs uppercase tracking-widest text-softPink font-semibold">Setiap Hari Setelahnya</div>
+          <h4 class="font-serif text-2xl font-bold text-white mt-1">Tawa, Cerita &amp; Saling Menguatkan</h4>
+          <p class="text-sm text-pink-100/75 mt-1.5">Merangkai kenangan kecil dari percakapan larut malam hingga mimpi-mimpi besar di masa depan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAPSUL HARAPAN BERSAMA -->
+    <section id="kapsul-harapan" class="max-w-4xl mx-auto space-y-6">
+      <div class="text-center space-y-2">
+        <span class="text-xs uppercase tracking-[0.25em] text-roseGlow">Doa &amp; Impian</span>
+        <h3 class="font-serif text-3xl sm:text-5xl font-bold text-white">Kapsul Harapan Rizki &amp; Syifa</h3>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <form onsubmit="addWish(event)" class="flex flex-col sm:flex-row gap-3">
+          <input id="wish-input" type="text" required placeholder="Tulis harapan atau impian kita berdua di masa depan..." class="flex-1 bg-black/55 border border-roseGlow/30 rounded-full px-5 py-3 text-sm text-white placeholder-pink-200/40 focus:outline-none focus:border-roseGlow" />
+          <button type="submit" class="btn-shimmer text-white text-sm font-semibold px-6 py-3 rounded-full cursor-pointer">
+            Simpan Harapan ♥
+          </button>
+        </form>
+
+        <ul id="wish-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-roseGlow/15 bg-obsidian/90 py-8 text-center text-xs text-pink-200/60 space-y-2">
+    <p class="font-serif text-base text-softPink">Rizki &amp; Syifa — Sejak 7 April 2026</p>
+    <p>Dibuat dengan penuh cinta dalam balutan Elegant Black &amp; Pink.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- SCRIPT INTERAKTIF LENGKAP                                 -->
+  <!-- ========================================================= -->
+  <script>
+    // Tanggal Awal Jadian: 7 April 2026, 00:00:00
+    const START_DATE = new Date(2026, 3, 7, 0, 0, 0); // Bulan index 3 = April
+
+    // 1. Generate Bintang Berkelip di Halaman Sambutan
+    function initWelcomeStars() {
+      const container = document.getElementById('welcome-stars');
+      for (let i = 0; i < 42; i++) {
+        const star = document.createElement('div');
+        star.className = 'twinkle-star';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--dur', (Math.random() * 2.5 + 1.5) + 's');
+        container.appendChild(star);
+      }
+    }
+
+    // 2. Masuk ke Website Utama + Heart Burst + Autoplay Music
+    function enterMainSite(e) {
+      if (e) spawnHeartBurst(e.clientX, e.clientY);
+      const gate = document.getElementById('welcome-gate');
+      gate.classList.add('gate-hidden');
+
+      const autoPlay = document.getElementById('gate-autoplay-music').checked;
+      if (autoPlay && !isPlaying) {
+        toggleMusic();
+      }
+    }
+
+    function openWelcomeGate() {
+      document.getElementById('welcome-gate').classList.remove('gate-hidden');
+    }
+
+    function spawnHeartBurst(x, y) {
+      const symbols = ['♥', '★', '✦', '💖'];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = (x || window.innerWidth / 2) + 'px';
+        el.style.top = (y || window.innerHeight / 2) + 'px';
+        el.style.color = i % 2 === 0 ? '#FF4D8D' : '#FFD6E6';
+        const angle = (Math.PI * 2 * i) / 16;
+        const dist = 65 + Math.random() * 85;
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        el.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    // 3. Jam Digital Real-Time Sejak 7 April 2026
+    function updateLoveClock() {
+      const now = new Date();
+      let diffMs = now - START_DATE;
+      const isFuture = diffMs < 0;
+      if (isFuture) diffMs = Math.abs(diffMs);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+
+      const seconds = totalSeconds % 60;
+      const minutes = totalMinutes % 60;
+      const hours = totalHours % 24;
+
+      // Hitung Tahun, Bulan, Hari kalender akurat
+      let d1 = isFuture ? now : START_DATE;
+      let d2 = isFuture ? START_DATE : now;
+      let years = d2.getFullYear() - d1.getFullYear();
+      let months = d2.getMonth() - d1.getMonth();
+      let days = d2.getDate() - d1.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonth = new Date(d2.getFullYear(), d2.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      // Update Welcome Gate
+      document.getElementById('gate-days').textContent = totalDays;
+      document.getElementById('gate-hours').textContent = pad(hours);
+      document.getElementById('gate-minutes').textContent = pad(minutes);
+      document.getElementById('gate-seconds').textContent = pad(seconds);
+
+      // Update Main Clock
+      document.getElementById('cnt-years').textContent = years;
+      document.getElementById('cnt-months').textContent = months;
+      document.getElementById('cnt-days').textContent = days;
+      document.getElementById('cnt-hours').textContent = pad(hours);
+      document.getElementById('cnt-minutes').textContent = pad(minutes);
+      document.getElementById('cnt-seconds').textContent = pad(seconds);
+
+      document.getElementById('total-days-text').textContent = `${totalDays.toLocaleString('id-ID')} Hari`;
+      document.getElementById('total-hours-text').textContent = `${totalHours.toLocaleString('id-ID')} Jam`;
+
+      // Hitung mundur ke 7 April berikutnya
+      let nextAnnivYear = now.getFullYear();
+      let nextAnniv = new Date(nextAnnivYear, 3, 7, 0, 0, 0);
+      if (now >= nextAnniv) {
+        nextAnniv = new Date(nextAnnivYear + 1, 3, 7, 0, 0, 0);
+      }
+      const daysToAnniv = Math.ceil((nextAnniv - now) / (1000 * 60 * 60 * 24));
+      document.getElementById('next-anniversary-text').textContent =
+        `✨ ${daysToAnniv} hari lagi menuju Anniversary 7 April ${nextAnniv.getFullYear()}`;
+    }
+
+    // 4. Pemutar Musik (Kotak Musik Web Audio API + Custom MP3 Upload)
+    let isPlaying = false;
+    let audioCtx = null;
+    let melodyTimer = null;
+    let usingCustomAudio = false;
+    const customAudio = document.getElementById('custom-audio-player');
+
+    const melodyNotes = [
+      523.25, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33,
+      698.46, 880.00, 1046.50, 987.77, 783.99, 659.25, 523.25, 659.25
+    ];
+    let noteIndex = 0;
+
+    function playMusicBoxNote() {
+      if (!isPlaying || usingCustomAudio) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = melodyNotes[noteIndex % melodyNotes.length];
+      noteIndex++;
+
+      const now = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    function toggleMusic() {
+      isPlaying = !isPlaying;
+      const vinyl = document.getElementById('vinyl-disc');
+      const mainBtn = document.getElementById('main-play-btn');
+      const navIcon = document.getElementById('nav-music-icon');
+      const navLabel = document.getElementById('nav-music-label');
+
+      if (isPlaying) {
+        vinyl.classList.remove('vinyl-paused');
+        mainBtn.textContent = '❚❚ Jeda Musik';
+        navIcon.textContent = '❚❚';
+        navLabel.textContent = 'Diputar';
+
+        if (usingCustomAudio) {
+          customAudio.play();
+        } else {
+          playMusicBoxNote();
+          melodyTimer = setInterval(playMusicBoxNote, 620);
+        }
+      } else {
+        vinyl.classList.add('vinyl-paused');
+        mainBtn.textContent = '▶ Putar Melodi';
+        navIcon.textContent = '▶';
+        navLabel.textContent = 'Musik';
+
+        if (usingCustomAudio) {
+          customAudio.pause();
+        } else {
+          clearInterval(melodyTimer);
+        }
+      }
+    }
+
+    function handleAudioUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      clearInterval(melodyTimer);
+      usingCustomAudio = true;
+      customAudio.src = URL.createObjectURL(file);
+      document.getElementById('track-title').textContent = file.name.replace(/\.[^/.]+$/, "");
+      document.getElementById('track-subtitle').textContent = 'Lagu pilihan Rizki & Syifa';
+      if (!isPlaying) {
+        toggleMusic();
+      } else {
+        customAudio.play();
+      }
+    }
+
+    // 5. Surat Cinta Interaktif
+    let letterExpanded = true;
+    function toggleEnvelope() {
+      const body = document.getElementById('letter-body');
+      letterExpanded = !letterExpanded;
+      body.style.display = letterExpanded ? 'block' : 'none';
+    }
+
+    function editLoveLetter() {
+      const body = document.getElementById('letter-body');
+      const currentText = body.innerText;
+      const updated = prompt('Ubah isi surat cinta (gunakan baris baru untuk paragraf):', currentText);
+      if (updated && updated.trim()) {
+        body.innerHTML = updated
+          .split('
+')
+          .filter(line => line.trim() !== '')
+          .map(p => `<p>${p}</p>`)
+          .join('');
+      }
+    }
+
+    // 6. Galeri Foto Manual & Latar Melayang Bingkai Hati & Bintang
+    function createSvgPlaceholder(title, subtitle, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="600" fill="url(#g)"/>
+        <circle cx="300" cy="250" r="110" fill="rgba(255,77,141,0.18)"/>
+        <text x="300" y="268" font-size="82" text-anchor="middle" fill="#FF4D8D">♥</text>
+        <text x="300" y="365" font-family="Georgia, serif" font-size="30" font-weight="bold" text-anchor="middle" fill="#FFFFFF">${title}</text>
+        <text x="300" y="405" font-family="sans-serif" font-size="18" text-anchor="middle" fill="#FFD6E6">${subtitle}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    let photos = [
+      {
+        src: createSvgPlaceholder('Rizki & Syifa', '7 April 2026 • Awal Cerita', '#1D1124', '#0A070D'),
+        caption: 'Hari Pertama Kita Resmi Bersama',
+        date: '07 April 2026'
+      },
+      {
+        src: createSvgPlaceholder('Senja Berdua', 'Kenangan Pertama Kita', '#291224', '#0D0810'),
+        caption: 'Tawa yang Tak Pernah Usai',
+        date: 'April 2026'
+      },
+      {
+        src: createSvgPlaceholder('Janji Selamanya', 'Unggah Foto Kalian di Sini', '#1F1020', '#09060B'),
+        caption: 'Klik Tambah Foto Manual untuk Mengisi',
+        date: '2026'
+      }
+    ];
+
+    function renderGallery() {
+      const grid = document.getElementById('photo-gallery-grid');
+      grid.innerHTML = photos.map((item, idx) => `
+        <div class="glass-card rounded-3xl overflow-hidden group flex flex-col">
+          <div class="relative aspect-square overflow-hidden bg-black">
+            <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700" />
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-[11px] bg-black/65 border border-roseGlow/35 text-softPink">
+              ${idx % 2 === 0 ? '♥ Bingkai Hati' : '★ Bingkai Bintang'}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
+            <div>
+              <div class="text-[11px] uppercase tracking-widest text-roseGlow">${item.date}</div>
+              <h4 class="font-serif text-xl font-bold text-white mt-0.5">${item.caption}</h4>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-roseGlow/15 text-xs">
+              <button onclick="editPhotoCaption(${idx})" class="text-softPink hover:text-white transition cursor-pointer">✎ Edit Keterangan</button>
+              <button onclick="removePhoto(${idx})" class="text-pink-300/50 hover:text-roseGlow transition cursor-pointer">Hapus</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handlePhotoUpload(event) {
+      const files = Array.from(event.target.files);
+      if (!files.length) return;
+
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          photos.unshift({
+            src: e.target.result,
+            caption: file.name.replace(/\.[^/.]+$/, "") || 'Kenangan Rizki & Syifa',
+            date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })
+          });
+          renderGallery();
+          spawnSingleFloatingPhoto(e.target.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function editPhotoCaption(idx) {
+      const newCap = prompt('Masukkan keterangan foto:', photos[idx].caption);
+      if (newCap !== null && newCap.trim() !== '') {
+        photos[idx].caption = newCap.trim();
+        const newDate = prompt('Masukkan tanggal kenangan:', photos[idx].date);
+        if (newDate !== null && newDate.trim() !== '') {
+          photos[idx].date = newDate.trim();
+        }
+        renderGallery();
+      }
+    }
+
+    function removePhoto(idx) {
+      if (photos.length <= 1) return alert('Sisakan minimal 1 foto kenangan ya ♥');
+      photos.splice(idx, 1);
+      renderGallery();
+    }
+
+    // Floating Background Frames (Heart & Star)
+    let floatingEnabled = true;
+    let frameCounter = 0;
+
+    function spawnSingleFloatingPhoto(customSrc) {
+      if (!floatingEnabled || !photos.length) return;
+      const layer = document.getElementById('floating-bg-layer');
+      const photoObj = customSrc ? { src: customSrc } : photos[frameCounter % photos.length];
+      const isHeart = frameCounter % 2 === 0;
+      frameCounter++;
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'floating-photo-item';
+      const size = Math.floor(Math.random() * 45) + 115; // 115px - 160px
+      wrapper.style.width = size + 'px';
+      wrapper.style.height = size + 'px';
+      wrapper.style.left = (Math.random() * 88 + 2) + '%';
+      const duration = Math.floor(Math.random() * 8) + 15; // 15s - 23s
+      wrapper.style.animationDuration = duration + 's';
+
+      const inner = document.createElement('div');
+      inner.className = `w-full h-full p-1 bg-gradient-to-tr from-roseGlow via-softPink to-blushChampagne ${isHeart ? 'frame-heart' : 'frame-star'}`;
+
+      const img = document.createElement('img');
+      img.src = photoObj.src;
+      img.className = `w-full h-full object-cover ${isHeart ? 'frame-heart' : 'frame-star'}`;
+
+      inner.appendChild(img);
+      wrapper.appendChild(inner);
+      layer.appendChild(wrapper);
+
+      setTimeout(() => wrapper.remove(), duration * 1000 + 200);
+    }
+
+    function toggleFloatingBg() {
+      floatingEnabled = !floatingEnabled;
+      const btn = document.getElementById('toggle-float-btn');
+      btn.textContent = floatingEnabled ? '✨ Latar Melayang: AKTIF' : '✨ Latar Melayang: NONAKTIF';
+      if (!floatingEnabled) {
+        document.getElementById('floating-bg-layer').innerHTML = '';
+      }
+    }
+
+    // 7. Kapsul Harapan
+    let wishes = [
+      'Merayakan setiap tanggal 7 April dengan rasa syukur yang semakin dalam.',
+      'Menjelajahi tempat-tempat impian berdua dan mengabadikan setiap sudutnya.',
+      'Selalu saling menguatkan dalam suka maupun duka hingga menua bersama.'
+    ];
+
+    function renderWishes() {
+      const list = document.getElementById('wish-list');
+      list.innerHTML = wishes.map((w, i) => `
+        <li class="flex items-center justify-between gap-3 px-5 py-3.5 rounded-2xl bg-black/45 border border-roseGlow/20 text-sm text-blushChampagne">
+          <span class="flex items-center gap-3"><span class="text-roseGlow">♥</span> ${w}</span>
+          <button onclick="deleteWish(${i})" class="text-xs text-pink-300/45 hover:text-roseGlow cursor-pointer">✕</button>
+        </li>
+      `).join('');
+    }
+
+    function addWish(e) {
+      e.preventDefault();
+      const input = document.getElementById('wish-input');
+      if (!input.value.trim()) return;
+      wishes.unshift(input.value.trim());
+      input.value = '';
+      renderWishes();
+    }
+
+    function deleteWish(idx) {
+      wishes.splice(idx, 1);
+      renderWishes();
+    }
+
+    // Init All
+    initWelcomeStars();
+    updateLoveClock();
+    setInterval(updateLoveClock, 1000);
+    renderGallery();
+    renderWishes();
+    setTimeout(() => spawnSingleFloatingPhoto(), 800);
+    setInterval(() => spawnSingleFloatingPhoto(), 3400);
+  </script>
+</body>
+</html>
